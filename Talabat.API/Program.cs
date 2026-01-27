@@ -35,29 +35,29 @@ namespace Talabat
             {
                 var connect = builder.Configuration.GetConnectionString("Redis");
                 return ConnectionMultiplexer.Connect(connect);
-                
+
             });
 
             builder.Services.AddDbContext<AppIdentityDbContext>(optionBuilder =>
             {
                 optionBuilder.UseSqlServer(builder.Configuration.GetConnectionString("AppIdentityConnection"));
             });
-            
+
             builder.Services.AddApplicationServices();
 
             builder.Services.AddIdentity<AppUSer, IdentityRole>().AddEntityFrameworkStores<AppIdentityDbContext>();
-           
+
             #endregion
 
             var app = builder.Build();
-            
+
             #region Create dbContext explicity and make update to dataBase 
-            
+
             // use using to make diposit to obj after finished 
-            await  app.ApplyMigrationsAsync();
-            
+            await app.ApplyMigrationsAsync();
+
             #endregion
-            
+
             #region Configure Ketrel Middleware
 
             app.UseMiddleware<ExceptionMiddleware>();
@@ -67,7 +67,7 @@ namespace Talabat
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-            
+
             app.UseStatusCodePagesWithReExecute("/errors/{0}");
             // when http req come redirect it to be https
             app.UseHttpsRedirection();
@@ -79,7 +79,7 @@ namespace Talabat
 
             app.Run();
         }
-        
+
     }
 }
 
