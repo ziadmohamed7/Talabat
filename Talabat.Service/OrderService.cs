@@ -16,7 +16,7 @@ namespace Talabat.Service
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<object?> CreateOrderAsync(string buyerEmail, int deliveryMethodId, string basketId, Talabat.Core.Entities.OrderAggregate.Address shippingAddress)
+        public async Task<object?> CreateOrderAsync(string buyerEmail, int deliveryMethodId, string basketId, Talabat.Core.Entities.OrderAggregate.Address shippingAddress, int? addressId = null)
         {
             // 1. Get Basket
             var basket = await _basketRepository.GetBasketAsync(basketId);
@@ -40,6 +40,7 @@ namespace Talabat.Service
 
             // 5. Create Order
             var order = new Order(buyerEmail, shippingAddress, deliveryMethod, items, subtotal);
+            order.AddressId = addressId; // Link to user's address
 
             // 6. Save to DB
             _unitOfWork.Repository<Order>().Add(order);

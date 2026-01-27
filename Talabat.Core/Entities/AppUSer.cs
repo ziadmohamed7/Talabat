@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Identity;
+using Talabat.Core.Entities.OrderAggregate;
 
 namespace Talabat.Core.Entities;
 

@@ -38,7 +38,7 @@ namespace Talabat.Repository
                 var repositoryInstance = Activator.CreateInstance(repositoryType.MakeGenericType(typeof(TEntity)), _context);
                 _repositories.Add(type, repositoryInstance);
             }
-
+            
             return (IGenericRepository<TEntity>)_repositories[type];
         }
     }
